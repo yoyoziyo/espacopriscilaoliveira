@@ -378,6 +378,15 @@ const updateServiceSummary = () => {
   const durationElement = document.getElementById("bookingTotalDuration");
   const count = bookingState.selectedServices.size;
   const duration = getSelectedDuration();
+  const names = document.getElementById("bookingSelectedNames");
+  if (names) {
+    names.hidden = !count;
+    names.replaceChildren(...[...bookingState.selectedServices.values()].map(({ name }) => {
+      const item = document.createElement("li");
+      item.textContent = name;
+      return item;
+    }));
+  }
 
   if (countElement) {
     countElement.textContent = count
@@ -415,6 +424,30 @@ const updateServiceSummary = () => {
 const renderServiceOptions = () => {
   const grid = document.getElementById("bookingServicesGrid");
   if (!grid) return;
+  const filters = document.getElementById("bookingCategoryFilters");
+  const categories = { hair: "Cabelo", nails: "Unhas", aesthetics: "Sobrancelhas", massage: "Massagens · Em breve" };
+  let activeCategory = "hair";
+  const filterButtons = new Map();
+  const serviceButtons = new Map();
+  const updateFilters = () => {
+    for (const [category, button] of filterButtons) {
+      const count = [...bookingState.selectedServices.values()].filter((service) => service.category === category).length;
+      button.textContent = categories[category] + (count ? ` · ${count}` : "");
+      button.setAttribute("aria-pressed", String(category === activeCategory));
+    }
+    for (const [button, category] of serviceButtons) button.hidden = category !== activeCategory;
+  };
+  for (const category of Object.keys(categories)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-controls", grid.id);
+    button.addEventListener("click", () => {
+      activeCategory = category;
+      updateFilters();
+    });
+    filterButtons.set(category, button);
+    filters.append(button);
+  }
 
   const services = [...document.querySelectorAll(".service-card")].map((card, index) => {
     const categoryName = card.closest(".category-block")?.querySelector(".category-text h3")?.childNodes[0]?.textContent.trim() || "";
@@ -441,7 +474,7 @@ const renderServiceOptions = () => {
     const title = document.createElement("strong");
     title.textContent = service.name;
     const meta = document.createElement("span");
-    meta.textContent = service.meta || "Valor sob consulta";
+    meta.textContent = service.meta.split("•")[0].trim() || "Valor sob consulta";
     const duration = document.createElement("small");
     duration.textContent = service.comingSoon
       ? "Em breve"
@@ -470,9 +503,12 @@ const renderServiceOptions = () => {
         button.setAttribute("aria-pressed", "true");
       }
       updateServiceSummary();
+      updateFilters();
     });
+    serviceButtons.set(button, service.category);
     grid.appendChild(button);
   });
+  updateFilters();
 };
 
 const renderTimeSlots = () => {

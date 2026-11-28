@@ -24,7 +24,7 @@
   
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=20261128-2">
+  <link rel="stylesheet" href="style.css?v=20261128-3">
 </head>
 <body>
 
@@ -539,15 +539,17 @@
             </div>
           </div>
 
+          <div id="bookingCategoryFilters" class="booking-category-filters" role="group" aria-label="Categorias dos serviços"></div>
+          <div class="booking-service-layout">
           <div id="bookingServicesGrid" class="booking-services-grid"></div>
-
           <div class="booking-selection-summary">
             <span id="bookingServiceCount">Nenhum serviço selecionado</span>
+            <ul id="bookingSelectedNames" aria-label="Serviços selecionados" hidden></ul>
             <strong id="bookingTotalDuration">Duração estimada: 0 min</strong>
+            <div class="booking-step-actions booking-step-actions-end">
+              <button type="button" class="btn-booking-next" data-next-step="2" disabled>Continuar</button>
+            </div>
           </div>
-
-          <div class="booking-step-actions booking-step-actions-end">
-            <button type="button" class="btn-booking-next" data-next-step="2" disabled>Continuar</button>
           </div>
         </section>
 
@@ -644,6 +646,14 @@
     </div>
   </div>
 
+  <section class="salon-instagram" aria-labelledby="salonInstagramTitle">
+    <h2 id="salonInstagramTitle">Do nosso Instagram</h2>
+    <p>Acompanhe os trabalhos do salão.</p>
+    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/prioliveira_naildesign/" data-instgrm-version="14">
+      <a href="https://www.instagram.com/prioliveira_naildesign/" target="_blank" rel="noopener noreferrer">@prioliveira_naildesign</a>
+    </blockquote>
+    <a class="salon-instagram-link" href="https://www.instagram.com/prioliveira_naildesign/" target="_blank" rel="noopener noreferrer">Ver no Instagram ↗</a>
+  </section>
   <footer id="horario" class="main-footer">
     <div class="footer-container">
       <div class="footer-info-block">
@@ -678,6 +688,7 @@
       </div>
     </form>
   </dialog>
-  <script src="script.js?v=20261128-2"></script>
+  <script src="script.js?v=20261128-3"></script>
+  <script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
