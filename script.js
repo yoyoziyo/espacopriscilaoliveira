@@ -243,7 +243,10 @@ const minutesToTime = (minutes) => {
   return `${hours}:${mins}`;
 };
 
+const isDecemberBookingBlocked = (date) => /^2026-12-\d{2}$/.test(date);
+
 const isBookingDayAllowed = (dateValue) => {
+  if (isDecemberBookingBlocked(dateValue)) return false;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) return false;
   const [year, month, day] = dateValue.split("-").map(Number);
   const selectedDate = new Date(year, month - 1, day);
@@ -511,6 +514,8 @@ const renderTimeSlots = () => {
 
 const loadBookingsForDate = async (date) => {
   const status = document.getElementById("bookingAvailabilityStatus");
+  const decemberBlocked = isDecemberBookingBlocked(date);
+  document.getElementById("bookingDecemberNotice").hidden = !decemberBlocked;
   bookingState.selectedDate = isBookingDayAllowed(date) ? date : "";
   bookingState.selectedTime = "";
   bookingState.bookingsForDate = [];
@@ -522,6 +527,11 @@ const loadBookingsForDate = async (date) => {
 
   if (!date) {
     if (status) status.textContent = "Escolha uma data para consultar.";
+    return;
+  }
+
+  if (decemberBlocked) {
+    if (status) status.textContent = "Indisponível para esta data.";
     return;
   }
 
@@ -539,6 +549,7 @@ const loadBookingsForDate = async (date) => {
       cache: "no-store"
     });
     const result = await response.json().catch(() => ({}));
+    if (bookingState.selectedDate !== date) return;
     if (!response.ok || !result.success) {
       throw new Error(result.error || "Falha ao consultar disponibilidade.");
     }
@@ -546,6 +557,7 @@ const loadBookingsForDate = async (date) => {
     bookingState.availabilityLoaded = true;
     if (status) status.textContent = "Disponibilidade atualizada.";
   } catch (error) {
+    if (bookingState.selectedDate !== date) return;
     console.error("Erro ao consultar horários:", error);
     if (status) status.textContent = "Não foi possível consultar os horários. Tente novamente.";
   }

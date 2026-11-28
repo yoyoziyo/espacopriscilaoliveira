@@ -3,6 +3,15 @@ import { cert, getApps, initializeApp } from "firebase-admin/app";
 import { FieldValue, getFirestore } from "firebase-admin/firestore";
 
 export const TIME_ZONE = "America/Sao_Paulo";
+
+const checkDecemberClosure = (date) => {
+  if (date.startsWith("2026-12-")) {
+    throw Object.assign(
+      new Error("Os agendamentos pelo site estão indisponíveis para dezembro de 2026. Fale com a gente pelo WhatsApp."),
+      { statusCode: 409 }
+    );
+  }
+};
 export const SLOT_INTERVAL = 30;
 export const SALON_LOCATION = "Pç. Heitor Bastos Tigre, 16355 - Recreio dos Bandeirantes, Rio de Janeiro - RJ, 22790-550";
 
@@ -112,6 +121,7 @@ export const getBookingPlan = ({ serviceNames, data, horario }) => {
   if (!isValidDate(data) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(horario)) {
     throw Object.assign(new Error("Data ou horário inválido."), { statusCode: 400 });
   }
+  checkDecemberClosure(data);
   if (!serviceNames.length || serviceNames.some((name) => !SERVICE_CATALOG[name])) {
     throw Object.assign(new Error("Um ou mais serviços são inválidos ou ainda não estão disponíveis."), { statusCode: 400 });
   }
@@ -233,6 +243,7 @@ export const reserveBooking = async ({ idempotencyKey, nome, email, telefone, da
 
 export const listAvailabilityForDate = async (date) => {
   if (!isValidDate(date)) throw Object.assign(new Error("Data inválida."), { statusCode: 400 });
+  checkDecemberClosure(date);
   const db = getAdminDb();
   const snapshot = await db.collection("agendamentos").where("data", "==", date).get();
   return snapshot.docs
