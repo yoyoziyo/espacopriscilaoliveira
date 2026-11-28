@@ -516,6 +516,7 @@ const loadBookingsForDate = async (date) => {
   const status = document.getElementById("bookingAvailabilityStatus");
   const decemberBlocked = isDecemberBookingBlocked(date);
   document.getElementById("bookingDecemberNotice").hidden = !decemberBlocked;
+  document.getElementById("bookingAvailability").hidden = decemberBlocked;
   bookingState.selectedDate = isBookingDayAllowed(date) ? date : "";
   bookingState.selectedTime = "";
   bookingState.bookingsForDate = [];
@@ -532,6 +533,8 @@ const loadBookingsForDate = async (date) => {
 
   if (decemberBlocked) {
     if (status) status.textContent = "Indisponível para esta data.";
+    const dialog = document.getElementById("bookingDecemberDialog");
+    if (dialog && !dialog.open) dialog.showModal();
     return;
   }
 

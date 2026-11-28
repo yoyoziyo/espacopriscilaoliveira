@@ -24,7 +24,7 @@
   
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=20260803-1">
+  <link rel="stylesheet" href="style.css?v=20261128-2">
 </head>
 <body>
 
@@ -569,16 +569,18 @@
             <label for="bookingDate">Data do atendimento</label>
             <input type="date" id="bookingDate" name="data" required>
           </div>
-          <div id="bookingDecemberNotice" hidden>
+          <div id="bookingDecemberNotice" class="booking-december-notice" hidden>
             <p role="status">Os agendamentos pelo site estão indisponíveis para dezembro de 2026.</p>
-            <a class="btn-booking-next" href="https://wa.me/5521982490919" target="_blank" rel="noopener noreferrer">Fale com a gente pelo WhatsApp</a>
+            <a href="https://wa.me/5521982490919" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
           </div>
 
+          <div id="bookingAvailability">
           <div class="booking-availability-header">
             <strong>Horários disponíveis</strong>
             <span id="bookingAvailabilityStatus">Escolha uma data para consultar.</span>
           </div>
           <div id="bookingTimeGrid" class="booking-time-grid" role="group" aria-label="Horários disponíveis"></div>
+          </div>
           <input type="hidden" id="bookingTime" name="horario" required>
 
           <div class="booking-step-actions">
@@ -664,6 +666,18 @@
     </div>
   </footer>
 
-  <script src="script.js?v=20261128-1"></script>
+  <dialog id="bookingDecemberDialog" class="booking-december-dialog" aria-labelledby="bookingDecemberTitle" aria-describedby="bookingDecemberDescription">
+    <form method="dialog">
+      <button class="booking-december-close" aria-label="Fechar aviso" autofocus>×</button>
+      <img src="imagens/aviso-dezembro.webp" alt="" width="900" height="300">
+      <h2 id="bookingDecemberTitle">Agendamentos online pausados em dezembro</h2>
+      <p id="bookingDecemberDescription">Para atendimentos em dezembro de 2026, fale com a gente pelo WhatsApp.</p>
+      <div class="booking-december-actions">
+        <a href="https://wa.me/5521982490919" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a>
+        <button>Entendi</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="script.js?v=20261128-2"></script>
 </body>
 </html>

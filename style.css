@@ -1454,3 +1454,71 @@ body {
     padding: 13px 14px;
   }
 }
+.booking-december-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(30rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: clamp(1rem, 4vw, 1.6rem);
+  border: 1px solid #efdae0;
+  border-radius: 24px;
+  background: #fffafa;
+  color: #39232a;
+  box-shadow: 0 24px 80px #30151f42;
+}
+
+.booking-december-dialog::backdrop { background: #30151f80; }
+.booking-december-dialog img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+}
+.booking-december-dialog h2 {
+  margin: 1rem 0 .5rem;
+  font: 600 clamp(1.5rem, 5vw, 2rem)/1.15 "Playfair Display", serif;
+}
+.booking-december-close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #efdae0;
+  border-radius: 50%;
+  background: #fffafa;
+  color: #39232a;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+.booking-december-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1.15rem;
+}
+.booking-december-actions a,
+.booking-december-actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .5rem 1rem;
+  border: 1px solid #853e53;
+  border-radius: 99px;
+  background: #853e53;
+  color: white;
+  text-decoration: none;
+  font: inherit;
+  cursor: pointer;
+}
+.booking-december-actions button { background: transparent; color: #853e53; }
+.booking-december-notice {
+  margin-block: 1rem;
+  padding: .9rem 1rem;
+  border: 1px solid #efdae0;
+  border-radius: 14px;
+  background: #fff5f7;
+  color: #633546;
+}
+.booking-december-notice a { color: #853e53; text-decoration: underline; }
